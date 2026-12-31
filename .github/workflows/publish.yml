@@ -1,0 +1,63 @@
+name: Publish web demo
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Set up Pages
+        uses: actions/configure-pages@v5
+      - name: Collect and verify the six public web assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir site
+          cd site
+          origin="https://another-life.a2563218600.chatgpt.site/"
+          for file in cover.png faces.webp life.js map.webp terrain.webp index.html; do
+            path="$file"
+            if [ "$file" = index.html ]; then path=""; fi
+            curl --fail --silent --show-error --max-time 35 --retry 2 --output "$file" "$origin$path"
+          done
+          # Keep only the original game markup, before host-specific additions.
+          python3 - <<'PY'
+          from pathlib import Path
+          page = Path("index.html")
+          end = b'<script src="./life.js"></script>'
+          data = page.read_bytes()
+          assert data.count(end) == 1, "Missing game script"
+          page.write_bytes(data.split(end)[0] + end + b'\n</body></html>')
+          PY
+          sha256sum --check <<'HASHES'
+          462bf07ba0c095385ed32177f50adecca08c04281c8fa945adfde94bd5f7e8e2  cover.png
+          e9ba4d08013bb31fadb50fb4ccd81eeae3e6ee70f5eb99239c346493456b7c4f  faces.webp
+          386b04ac54861e6e9015d898a67a04849635b2028d7347f72808458e93427be7  index.html
+          71bf90e29ead6ce2cd4cee5a0a83248435d1ba22d031193feaf6514dd7c0107c  life.js
+          42c5edca30d63ec955436832894d201e611e143fdd168d1a51791af4ccbb2b85  map.webp
+          f0791fa74651d50eb270aef3f8d061faefc7292eff291a728c7377db60d476f6  terrain.webp
+          HASHES
+          # The live game uses relative assets. Give link previews this site's URL too.
+          sed -i "s#${origin}#https://s4hmnfgsg2-commits.github.io/another-life-play/#g" index.html
+          ! grep -F 'chatgpt.site' index.html life.js
+      - name: Stage static files
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+          retention-days: 1
+      - name: Publish
+        id: publish
+        uses: actions/deploy-pages@v4
