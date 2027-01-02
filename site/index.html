@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><title>另一种人生</title><meta name="theme-color" content="#171411"><meta name="description" content="摇签决定出身，经历九次童年选择。成年后，从双桥坐班车去青溪，在两座城里认识 58 位居民。"><meta property="og:type" content="website"><meta property="og:title" content="另一种人生"><meta property="og:description" content="摇签决定出身，经历九次童年选择。成年后，从双桥坐班车去青溪，在两座城里认识 58 位居民。"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="另一种人生"><meta name="twitter:description" content="摇签决定出身，经历九次童年选择。成年后，从双桥坐班车去青溪，在两座城里认识 58 位居民。"><meta property="og:image" content="https://s4hmnfgsg2-commits.github.io/another-life-play/cover.png"><meta property="og:image:alt" content="另一种人生，湖畔的像素小镇"><meta name="game-build" content="town-v0.7.0-57ac301a0452"><link rel="icon" href="data:,"><style>html,body{margin:0;background:#0c1512}</style></head><body><style>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><title>另一种人生</title><meta name="theme-color" content="#171411"><meta name="description" content="摇签决定出身，经历九次童年选择。成年后，从双桥坐班车去青溪，在两座城里认识 58 位居民。"><meta property="og:type" content="website"><meta property="og:title" content="另一种人生"><meta property="og:description" content="摇签决定出身，经历九次童年选择。成年后，从双桥坐班车去青溪，在两座城里认识 58 位居民。"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="另一种人生"><meta name="twitter:description" content="摇签决定出身，经历九次童年选择。成年后，从双桥坐班车去青溪，在两座城里认识 58 位居民。"><meta property="og:image" content="https://s4hmnfgsg2-commits.github.io/another-life-play/cover.png"><meta property="og:image:alt" content="另一种人生，湖畔的像素小镇"><meta name="game-build" content="town-v0.8.0-babb621d99a4"><link rel="icon" href="data:,"><style>html,body{margin:0;background:#0c1512}</style></head><body><style>
 #stage{position:absolute;inset:0;background:black;isolation:isolate;overflow:hidden;touch-action:manipulation;user-select:none}
 #scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #touch{position:absolute;inset:0;touch-action:none;outline:0;-webkit-user-select:none}
@@ -607,6 +607,14 @@
 #water-life #sub .qx-scene .qx-reply{margin:9px 0;padding:10px 12px;background:#30271d;border-left:2px solid var(--uc-brass);color:var(--uc-ink);font:15px/1.65 var(--uc-font)}
 #water-life #sub .qx-scene .doorPeerText small{color:var(--uc-sub);line-height:1.55}
 #water-life #sub .qx-scene .doorArrow{white-space:nowrap}
+#water-life #sub .qx-scene :is(.qx-reply,.photoCall b){text-wrap:pretty}
+#water-life #sub .qx-scene .qx-reply:has(.chatName){padding-top:0}
+#water-life #sub .qx-scene .chatName{
+ min-height:44px;justify-content:space-between;width:100%;background:none;
+ padding:0;color:var(--uc-brass);font:500 15px/1.4 var(--sans)
+}
+#water-life #sub .qx-scene .chatName small{font-size:13px}
+#water-life #sub .qx-scene .doorPeerText small{text-wrap:balance}
 #water-life #sub .ur-frame button{appearance:none;display:flex;align-items:center;justify-content:center;touch-action:manipulation;cursor:pointer;}
 #water-life #sub .ur-frame button:disabled{cursor:default;opacity:1}
 #water-life #sub .ur-frame button:focus-visible{outline:3px solid #ffe2a0;outline-offset:-3px}
@@ -672,10 +680,17 @@
 #water-life #sub .cityPick>div{flex:1}
 #water-life #sub .cityPick .moneyN{font:400 13px/1.4 var(--sans);max-width:43%}
 #water-life #sub .roadHint{margin:8px 0 4px;color:var(--bronze);font:400 14px/1.5 var(--sans)}
-#water-life #sub .lifeMap{color:var(--bronze)}
-#water-life #sub .lifeMap .glyph{width:22px;height:22px}
-#water-life #sub .lifeMap>div{flex:1}
-#water-life #sub .lifeMap .moneyN{font-size:14px}
+#water-life #sub button.lifeMap{
+ color:var(--bronze);padding:14px;margin:10px 0 5px;gap:12px;
+ background:linear-gradient(105deg,#e2ac6019,#dfab6306);border:1px solid #efbe7538;border-radius:14px
+}
+#water-life #sub button.lifeMap:active{background:#e3af732b}
+#water-life #sub .lifeMap .glyph{width:23px;height:23px;flex:none}
+#water-life #sub .lifeMap>div{min-width:0;flex:1}
+#water-life #sub .lifeMap>div small{text-wrap:pretty;line-height:1.5}
+#water-life #sub .lifeMap .moneyN{font-size:14px;white-space:nowrap}
+#water-life #sub .entryN button,#water-life #sub .crumbs button,#water-life #feedback .dismissN{min-height:44px;min-width:44px}
+#water-life #grown button:focus-visible{outline:2px solid var(--bronze);outline-offset:-2px}
 #water-life #sub .lastOutcome{display:block;font:400 14px/1.65 var(--sans);margin:10px 0 14px;color:#afdbb9;overflow-wrap:anywhere}
 #water-life #sub .visitArea{margin:6px 0 12px}
 @media(max-width:390px),(max-height:685px){
@@ -894,6 +909,38 @@
 #water-life #sub .passingOptions .passBy{color:var(--lit);background:#ffffff08;border:1px solid var(--faint)}
 #water-life #sub .passingOptions button:active{filter:brightness(.85)}
 
+/* Photographing the game's scenery stays inside the existing scene. */
+#water-life #sub .storyChoices{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0}
+#water-life #sub .storyChoices .storyPick{
+ flex:1 auto;min-height:46px;padding:8px 10px;font:500 15px/1.4 var(--sans);
+ border:1px solid #d3aa704d;border-radius:11px;color:var(--lit);background:#f9cc8220
+}
+#water-life #sub .storyChoices .shutter{color:#2f2416;background:#ebc98d}
+#water-life #sub .ur-frame .photoCall{
+ display:flex;align-items:center;justify-content:flex-start;text-align:left;width:100%;gap:14px;
+ margin:13px 0;padding:12px 0;border-block:1px solid var(--faint);border-radius:0;color:var(--lit);
+ background:transparent;font:500 16px/1.5 var(--sans)
+}
+#water-life #sub .photoCall b{font-weight:550}
+#water-life #sub .photoCall small{display:block;margin-top:4px;font:400 13px/1.5 var(--sans);color:var(--bronze)}
+#water-life #sub .photoCall i{margin-left:auto;color:var(--bronze);font:24px var(--sans)}
+#water-life #sub .photoCall .streetPrint{
+ width:28%;height:auto;flex:none;image-rendering:pixelated;border:3px solid #ebdebe;
+ border-bottom-width:6px;box-shadow:0 3px 7px #0006;transform:rotate(-2deg)
+}
+#water-life #sub .photoCall[data-photo] .streetPrint{width:40%;transform:none}
+#water-life #sub .ur-scene.taking{overflow:hidden}
+#water-life #sub .ur-scene.taking canvas{touch-action:none;cursor:crosshair;user-select:none}
+#water-life #sub .ur-scene.taking:after{display:none}
+#water-life #sub .viewfinder{
+ position:absolute;pointer-events:none;border:2px solid #ffedc8;box-shadow:0 0 0 400px #0d08039c;
+ background:linear-gradient(90deg,transparent 33%,#ffeabf63 33% 33.4%,transparent 33.4% 66%,#ffeabf63 66% 66.4%,transparent 66.4%),
+ linear-gradient(transparent 33%,#ffeabf63 33% 33.7%,transparent 33.7% 66%,#ffeabf63 66% 66.7%,transparent 66.7%)
+}
+#water-life #sub .cropPreview{display:block;max-width:340px;width:100%;height:auto;image-rendering:pixelated;margin:16px auto 0;border:5px solid #eee3cc}
+#water-life #sub .ur-frame .storyPick:active,#water-life #sub .ur-frame button.photoCall:active{filter:brightness(.8)}
+#water-life #sub .ur-frame canvas:focus-visible{outline:2px solid #efc88c;outline-offset:-3px}
+
 /* The grid follows the original route bounds within the extended painting. */
 #water-life #sub .ur-board{aspect-ratio:736/536;overflow:hidden;touch-action:none;user-select:none}
 #water-life #sub .ur-plane{position:absolute;inset:0}
@@ -1033,5 +1080,5 @@
 </style>
 </main>
 
-<script src="./life.js?v=57ac301a0452"></script>
+<script src="./life.js?v=babb621d99a4"></script>
 </body></html>
